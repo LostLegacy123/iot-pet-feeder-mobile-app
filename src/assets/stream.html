@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feeder Stream</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      background-color: black;
+    }
+    h1 {
+      color: white;
+      text-align: center;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>Feeder Stream</h1>
+  <img id="stream" src="" alt="Stream loading..."/>
+
+  <script>
+    async function discoverFeeder() {
+      try {
+        console.log("Forcing cache clear before discovering feeder...");
+  
+        // Clear the cache before discovering
+        await AsyncStorage.removeItem('feeder_ip');
+  
+        // Manually fetch new IP using IoTService's getBaseUrl method
+        const url = await IoTService.getBaseUrl();
+        
+        // Use the fresh IP address to load the stream
+        const streamURL = `${url}/stream?cacheBust=${Date.now()}`; // Added cache busting
+        console.log(`Setting stream URL to: ${streamURL}`);
+        document.getElementById('stream').src = streamURL;
+      } catch (err) {
+        console.error("Discovery failed:", err);
+      }
+    }
+  
+    window.onload = discoverFeeder;
+  </script>
+  
+  
+</body>
+</html>
